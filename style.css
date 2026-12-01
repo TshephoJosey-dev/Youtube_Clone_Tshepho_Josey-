@@ -1,0 +1,349 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 56px;
+    padding: 0 16px;
+    position: sticky;
+    top: 0;
+    background: white;
+}
+.navbar .logo {
+    display: flex;
+    align-items: center;
+    margin-left: 8px;
+}
+.navigation-icons {
+    display: flex;
+    align-items: center;
+}
+.header-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+}
+.header-action:hover {
+    background: #f2f2f2;
+}
+.header-action:active {
+    background: #e5e5e5;
+}
+.header-action:focus-visible,
+.logo-home:focus-visible {
+    outline: 2px solid #065fd4;
+    outline-offset: 2px;
+}
+.header-action .material-icons {
+    margin: 0;
+}
+.logo-home {
+    display: inline-flex;
+    align-items: center;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
+.logo-home:hover {
+    opacity: 0.8;
+}
+.logo img {
+    width: 100px;
+    margin-left: 10px;
+}
+.navbar .searchbar {
+    display: flex;
+    height: 32px;
+    align-items: center;
+}
+
+.search {
+    display: flex;
+    border: 1px solid #cccccc;
+    width: 600px;
+    margin-right: 10px;
+    height: 100%;
+}
+.search input {
+    border: none;
+    width: 90%;
+    padding-left: 10px;
+}
+.search button {
+    border: none;
+    border-left: 1px solid #cccccc;
+    width: 10%;
+    background: #f8f8f8;
+    cursor: pointer;
+}
+.search button:hover {
+    background: #f0f0f0;
+}
+.search button:active {
+    background: #e5e5e5;
+}
+.search button:focus-visible {
+    outline: 2px solid #065fd4;
+    outline-offset: -2px;
+}
+.search button i {
+    margin: 0;
+}
+
+.material-icons {
+    color: #606060;
+    margin-right: 10px;
+}
+
+.mainbody {
+    height: calc(100vh - 56px);
+    display: flex;
+    overflow: hidden;
+}
+
+.categories {
+    width: 240px;
+    height: 100%;
+    background: white;
+    overflow-y: scroll;
+}
+.category-section {
+    border-bottom: 1px solid #ccc;
+    margin-top: 10px;
+}
+.category-section .category:last-child {
+    margin-bottom: 10px;
+}
+.category_heading {
+    margin: 10px 0px 10px 25px;
+    color: #606060;
+    font-size: 14px;
+    font-weight: 500;
+}
+.category {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    height: 40px;
+    padding: 0 24px;
+    font-size: 14px;
+    font-weight: 400;
+    cursor: pointer;
+}
+.category:hover {
+    background: #f9f9f9;
+}
+.active {
+    background: #d0d0d0;
+    font-weight: 500;
+}
+.active:hover {
+    background: #d0d0d0;
+}
+.active i {
+    color: red;
+}
+.category i {
+    margin-right: 24px;
+}
+
+.categories-footer {
+    padding: 20px 24px 25px;
+}
+.footer-section {
+    margin-bottom: 12px;
+    line-height: 20px;
+}
+.footer-section a {
+    font-size: 13px;
+    font-weight: 500;
+    margin-right: 10px;
+    color: #606060;
+    cursor: pointer;
+    text-decoration: none;
+}
+.footer-section a:hover {
+    color: #111;
+}
+.copyright {
+    color: #606060;
+    font-size: 13px;
+    font-weight: 400;
+    margin-bottom: 20px;
+}
+
+.videos {
+    width: calc(100vw - 240px);
+    height: 100%;
+    background: #f9f9f9;
+    border-top: 1px solid #cccccc;
+    overflow-y: scroll;
+}
+.video-grid {
+    display: flex;
+    padding: 15px;
+    flex-wrap: wrap;
+}
+.video {
+    width: calc(25% - 12px);
+    margin-right: 12px;
+    cursor: pointer;
+    margin-bottom: 35px;
+}
+.video .thumbnail img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    display: block;
+    object-fit: cover;
+    border-radius: 8px;
+    background: #ddd;
+}
+.videos .details {
+    display: flex;
+    margin-top: 5px;
+    width: 90%;
+}
+.video .profile {
+    margin-right: 12px;
+}
+.video .profile .material-icons {
+    margin: 0;
+    color: #606060;
+    font-size: 36px;
+    line-height: 36px;
+}
+.video .video-details p {
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 20px;
+}
+.video .posted-by {
+    font-size: 14px;
+    font-weight: 500;
+    color: #606060;
+}
+
+/* Make the top search area smaller on medium screens. */
+@media (max-width: 1100px) {
+    .search {
+        width: 380px;
+    }
+
+    .video-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 24px 12px;
+    }
+
+    .video {
+        width: 100%;
+        margin-right: 0;
+    }
+}
+
+/* Stack fewer cards on tablets. */
+@media (max-width: 820px) {
+    .search {
+        width: 280px;
+    }
+
+    .video-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Use one card per row on phones. */
+@media (max-width: 560px) {
+    .navbar {
+        gap: 4px;
+        padding: 0 8px;
+    }
+
+    .logo img {
+        width: 70px;
+        margin-left: 6px;
+    }
+
+    .navbar .logo {
+        margin-left: 0;
+        flex: 0 0 auto;
+    }
+
+    .header-action {
+        width: 28px;
+        height: 28px;
+    }
+
+    .navbar .searchbar {
+        margin: 0 4px;
+        flex: 1;
+        min-width: 0;
+        justify-content: flex-start;
+    }
+
+    .search {
+        width: auto;
+        min-width: 0;
+        flex: 1;
+        margin-right: 4px;
+    }
+
+    .search input {
+        width: 0;
+        min-width: 0;
+        flex: 1;
+    }
+
+    .search button {
+        width: 28px;
+        flex: 0 0 28px;
+        background: transparent;
+    }
+
+    .searchbar > .header-action {
+        width: 28px;
+        height: 28px;
+        flex: 0 0 28px;
+    }
+
+    .navigation-icons {
+        flex: 0 0 auto;
+    }
+
+    .categories {
+        width: 150px;
+        flex: 0 0 150px;
+    }
+
+    .videos {
+        width: calc(100vw - 150px);
+    }
+
+    .video-grid {
+        grid-template-columns: 1fr;
+        padding: 12px;
+    }
+
+    .video .thumbnail img {
+        border-radius: 8px;
+    }
+}
