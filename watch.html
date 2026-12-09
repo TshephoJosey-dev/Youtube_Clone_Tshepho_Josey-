@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="pages.css">
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <script src="menu.js" defer></script>
+  <title>Watch | YouTube</title>
+</head>
+<body>
+  <div class="navbar">
+    <div class="logo">
+      <button type="button" class="header-action" aria-label="Open menu" aria-expanded="false">
+        <i class="material-icons">view_headline</i>
+      </button>
+      <a href="index.html" class="logo-home" aria-label="YouTube home">
+        <img src="https://www.vectorlogo.zone/logos/youtube/youtube-ar21.svg" alt="">
+      </a>
+    </div>
+    <div class="searchbar">
+      <form class="search">
+        <input type="text" placeholder="Search" aria-label="Search videos" />
+        <button type="submit" aria-label="Search"><i class="material-icons">search</i></button>
+      </form>
+      <button type="button" class="header-action" aria-label="Search with your voice">
+        <i class="material-icons">keyboard_voice</i>
+      </button>
+    </div>
+    <div class="navigation-icons">
+      <button type="button" class="header-action" aria-label="Create video"><i class="material-icons">video_call</i></button>
+      <button type="button" class="header-action" aria-label="YouTube apps"><i class="material-icons">apps</i></button>
+      <button type="button" class="header-action" aria-label="Notifications"><i class="material-icons">notifications</i></button>
+      <button type="button" class="header-action" aria-label="Account"><i class="material-icons">account_circle</i></button>
+    </div>
+  </div>
+  <main>
+    <div class="player">
+      <img id="video-image" src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=960&h=540&fit=crop" alt="Video thumbnail">
+    </div>
+    <h1 id="video-title">Easy Tips for Working on a Laptop</h1>
+    <p>
+      <span id="video-channel">Tshepho Mogashoa</span> ·
+      <span id="video-views">12K Views</span>
+    </p>
+  </main>
+  <script>
+    const video = new URLSearchParams(window.location.search);
+    const image = video.get("image");
+    const title = video.get("title");
+    const channel = video.get("channel");
+    const views = video.get("views");
+
+    if (image) {
+      document.querySelector("#video-image").src = image;
+    }
+
+    if (title) {
+      document.querySelector("#video-title").textContent = title;
+    }
+
+    if (channel) {
+      document.querySelector("#video-channel").textContent = channel;
+    }
+
+    if (views) {
+      document.querySelector("#video-views").textContent = views;
+    }
+  </script>
+</body>
+</html>

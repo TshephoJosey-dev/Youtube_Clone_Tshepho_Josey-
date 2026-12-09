@@ -7,20 +7,22 @@
     <meta http-equiv="X-UA-Compatible" content="ie=edge" />
     <link rel="stylesheet" href="style.css">
       <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <script src="menu.js" defer></script>
 
     <title>YouTube</title>
   </head>
 
   <body>
+
     <!-- Top YouTube-style menu -->
     <div class="navbar">
       <div class="logo">
-        <button type="button" class="header-action" aria-label="Open menu">
+        <button type="button" class="header-action" aria-label="Open menu" aria-expanded="false">
           <i class="material-icons">view_headline</i>
         </button>
-        <button type="button" class="logo-home" aria-label="YouTube home">
+        <a href="index.html" class="logo-home" aria-label="YouTube home">
           <img src="https://www.vectorlogo.zone/logos/youtube/youtube-ar21.svg" alt="">
-        </button>
+        </a>
       </div>
       <div class="searchbar">
        <form class="search">
@@ -47,20 +49,28 @@
                   <i class="material-icons">home</i>
                   Home
               </span>
-              <span class="category">
+              <a class="category" href="search.html">
+                  <i class="material-icons">search</i>
+                  Search
+              </a>
+              <a class="category" href="explore.html">
                   <i class="material-icons">explore</i>
                   Explore
-              </span>
-              <span class="category">
+              </a>
+              <a class="category" href="subscriptions.html">
                   <i class="material-icons">subscriptions</i>
                   Subscriptions
-              </span>
+              </a>
           </div>
           <div class="category-section">
-              <span class="category">
+              <a class="category" href="library.html">
                   <i class="material-icons">video_library</i>
                   Library
-              </span>
+              </a>
+              <a class="category" href="watch.html">
+                  <i class="material-icons">play_circle</i>
+                  Watch video
+              </a>
               <span class="category">
                   <i class="material-icons">history</i>
                   History
@@ -78,6 +88,7 @@
                   Show more
               </span>
           </div>
+
           <div class="category-section">
               <!-- Simple list of people the user follows -->
               <p class="category_heading">SUBSCRIPTIONS</p>
@@ -124,6 +135,7 @@
                   <a href="#">Advertise</a>
                   <a href="#">Developers</a>
               </div>
+
               <div class="footer-section">
                   <a href="#">Terms</a>
                   <a href="#">Privacy</a>
@@ -131,8 +143,10 @@
                   <a href="#">How YouTube works</a>
                   <a href="#">Test new features</a>
               </div>
+
               <span class="copyright">&copy; 2026 Zaio YouTube Clone</span>
           </div>
+
       </div>
       
       <!-- Video cards -->
@@ -159,6 +173,7 @@
                     </div>  
                   </div>
               </div>
+
               <div class="video">
                   <div class="thumbnail">
                       <img src="https://i.ytimg.com/vi/x45fLUTHCuk/hq720.jpg?sqp=-oaymwE2COgCEMoBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhiIGIoYjAP&rs=AOn4CLCMFwG1bOKm2ItnzoeDYCLpEWwh1Q" alt="">
@@ -329,327 +344,14 @@
                     </div>  
                   </div>
               </div>
-              <div class="video">
-                  <div class="thumbnail">
-                      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSt1IgIUzbvxkidENOl2DQWSuwx4o3snyBbKg&usqp=CAU" alt="">
-                  </div>
-                  <div class="details">
-                      <div class="profile">
-                          <i class="material-icons" aria-hidden="true">account_circle</i>
-                      </div>
-                      <div class="video-details">
-                          <p>Introduction to Web Development - Workshop 1</p>
-                          <div class="posted-by">
-                          <span>FORMULA 1</span>
-                        <div class="views-date">
-                          <span>37k Views</span>
-                          <span>.</span>
-                          <span>1 month ago</span>
-                        </div>
-                      </div>
-                    </div>  
-                  </div>
-              </div>
-              <div class="video">
-                  <div class="thumbnail">
-                      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSt1IgIUzbvxkidENOl2DQWSuwx4o3snyBbKg&usqp=CAU" alt="">
-                  </div>
-                  <div class="details">
-                      <div class="profile">
-                          <i class="material-icons" aria-hidden="true">account_circle</i>
-                      </div>
-                      <div class="video-details">
-                          <p>Introduction to Web Development - Workshop 1</p>
-                          <div class="posted-by">
-                          <span>FORMULA 1</span>
-                        <div class="views-date">
-                          <span>37k Views</span>
-                          <span>.</span>
-                          <span>1 month ago</span>
-                        </div>
-                      </div>
-                    </div>           
-                  </div>
-              </div>
-              <div class="video">
-                  <div class="thumbnail">
-                      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSt1IgIUzbvxkidENOl2DQWSuwx4o3snyBbKg&usqp=CAU" alt="">
-                  </div>
-                  <div class="details">
-                      <div class="profile">
-                          <i class="material-icons" aria-hidden="true">account_circle</i>
-                      </div>
-                      <div class="video-details">
-                          <p>Introduction to Web Development - Workshop 1</p>
-                          <div class="posted-by">
-                          <span>FORMULA 1</span>
-                        <div class="views-date">
-                          <span>37k Views</span>
-                          <span>.</span>
-                          <span>1 month ago</span>
-                        </div>
-                      </div>
-                    </div>  
-                  </div>
-              </div>
 
-              <div class="video">
-                  <div class="thumbnail">
-                      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSt1IgIUzbvxkidENOl2DQWSuwx4o3snyBbKg&usqp=CAU" alt="">
-                  </div>
-                  <div class="details">
-                      <div class="profile">
-                          <i class="material-icons" aria-hidden="true">account_circle</i>
-                      </div>
-                      <div class="video-details">
-                          <p>Introduction to Web Development - Workshop 1</p>
-                          <div class="posted-by">
-                          <span>FORMULA 1</span>
-                        <div class="views-date">
-                          <span>37k Views</span>
-                          <span>.</span>
-                          <span>1 month ago</span>
-                        </div>
-                      </div>
-                    </div>  
-                  </div>
-              </div>
-              <div class="video">
-                  <div class="thumbnail">
-                      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSt1IgIUzbvxkidENOl2DQWSuwx4o3snyBbKg&usqp=CAU" alt="">
-                  </div>
-                  <div class="details">
-                      <div class="profile">
-                          <i class="material-icons" aria-hidden="true">account_circle</i>
-                      </div>
-                      <div class="video-details">
-                          <p>Introduction to Web Development - Workshop 1</p>
-                          <div class="posted-by">
-                          <span>FORMULA 1</span>
-                        <div class="views-date">
-                          <span>37k Views</span>
-                          <span>.</span>
-                          <span>1 month ago</span>
-                        </div>
-                      </div>
-                    </div>  
-                  </div>
-              </div>
-              <div class="video">
-                  <div class="thumbnail">
-                      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSt1IgIUzbvxkidENOl2DQWSuwx4o3snyBbKg&usqp=CAU" alt="">
-                  </div>
-                  <div class="details">
-                      <div class="profile">
-                          <i class="material-icons" aria-hidden="true">account_circle</i>
-                      </div>
-                      <div class="video-details">
-                          <p>Introduction to Web Development - Workshop 1</p>
-                          <div class="posted-by">
-                          <span>FORMULA 1</span>
-                        <div class="views-date">
-                          <span>37k Views</span>
-                          <span>.</span>
-                          <span>1 month ago</span>
-                        </div>
-                      </div>
-                    </div>           
-                  </div>
-              </div>
-              <div class="video">
-                  <div class="thumbnail">
-                      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSt1IgIUzbvxkidENOl2DQWSuwx4o3snyBbKg&usqp=CAU" alt="">
-                  </div>
-                  <div class="details">
-                      <div class="profile">
-                          <i class="material-icons" aria-hidden="true">account_circle</i>
-                      </div>
-                      <div class="video-details">
-                          <p>Introduction to Web Development - Workshop 1</p>
-                          <div class="posted-by">
-                          <span>FORMULA 1</span>
-                        <div class="views-date">
-                          <span>37k Views</span>
-                          <span>.</span>
-                          <span>1 month ago</span>
-                        </div>
-                      </div>
-                    </div>  
-                  </div>
-              </div>
 
-              <div class="video">
-                  <div class="thumbnail">
-                      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSt1IgIUzbvxkidENOl2DQWSuwx4o3snyBbKg&usqp=CAU" alt="">
-                  </div>
-                  <div class="details">
-                      <div class="profile">
-                          <i class="material-icons" aria-hidden="true">account_circle</i>
-                      </div>
-                      <div class="video-details">
-                          <p>Introduction to Web Development - Workshop 1</p>
-                          <div class="posted-by">
-                          <span>FORMULA 1</span>
-                        <div class="views-date">
-                          <span>37k Views</span>
-                          <span>.</span>
-                          <span>1 month ago</span>
-                        </div>
-                      </div>
-                    </div>  
-                  </div>
-              </div>
-              <div class="video">
-                  <div class="thumbnail">
-                      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSt1IgIUzbvxkidENOl2DQWSuwx4o3snyBbKg&usqp=CAU" alt="">
-                  </div>
-                  <div class="details">
-                      <div class="profile">
-                          <i class="material-icons" aria-hidden="true">account_circle</i>
-                      </div>
-                      <div class="video-details">
-                          <p>Introduction to Web Development - Workshop 1</p>
-                          <div class="posted-by">
-                          <span>FORMULA 1</span>
-                        <div class="views-date">
-                          <span>37k Views</span>
-                          <span>.</span>
-                          <span>1 month ago</span>
-                        </div>
-                      </div>
-                    </div>  
-                  </div>
-              </div>
-              <div class="video">
-                  <div class="thumbnail">
-                      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSt1IgIUzbvxkidENOl2DQWSuwx4o3snyBbKg&usqp=CAU" alt="">
-                  </div>
-                  <div class="details">
-                      <div class="profile">
-                          <i class="material-icons" aria-hidden="true">account_circle</i>
-                      </div>
-                      <div class="video-details">
-                          <p>Introduction to Web Development - Workshop 1</p>
-                          <div class="posted-by">
-                          <span>FORMULA 1</span>
-                        <div class="views-date">
-                          <span>37k Views</span>
-                          <span>.</span>
-                          <span>1 month ago</span>
-                        </div>
-                      </div>
-                    </div>           
-                  </div>
-              </div>
-              <div class="video">
-                  <div class="thumbnail">
-                      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSt1IgIUzbvxkidENOl2DQWSuwx4o3snyBbKg&usqp=CAU" alt="">
-                  </div>
-                  <div class="details">
-                      <div class="profile">
-                          <i class="material-icons" aria-hidden="true">account_circle</i>
-                      </div>
-                      <div class="video-details">
-                          <p>Introduction to Web Development - Workshop 1</p>
-                          <div class="posted-by">
-                          <span>FORMULA 1</span>
-                        <div class="views-date">
-                          <span>37k Views</span>
-                          <span>.</span>
-                          <span>1 month ago</span>
-                        </div>
-                      </div>
-                    </div>  
-                  </div>
-              </div>
 
-              <div class="video">
-                  <div class="thumbnail">
-                      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSt1IgIUzbvxkidENOl2DQWSuwx4o3snyBbKg&usqp=CAU" alt="">
-                  </div>
-                  <div class="details">
-                      <div class="profile">
-                          <i class="material-icons" aria-hidden="true">account_circle</i>
-                      </div>
-                      <div class="video-details">
-                          <p>Introduction to Web Development - Workshop 1</p>
-                          <div class="posted-by">
-                          <span>FORMULA 1</span>
-                        <div class="views-date">
-                          <span>37k Views</span>
-                          <span>.</span>
-                          <span>1 month ago</span>
-                        </div>
-                      </div>
-                    </div>  
-                  </div>
-              </div>
-              <div class="video">
-                  <div class="thumbnail">
-                      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSt1IgIUzbvxkidENOl2DQWSuwx4o3snyBbKg&usqp=CAU" alt="">
-                  </div>
-                  <div class="details">
-                      <div class="profile">
-                          <i class="material-icons" aria-hidden="true">account_circle</i>
-                      </div>
-                      <div class="video-details">
-                          <p>Introduction to Web Development - Workshop 1</p>
-                          <div class="posted-by">
-                          <span>FORMULA 1</span>
-                        <div class="views-date">
-                          <span>37k Views</span>
-                          <span>.</span>
-                          <span>1 month ago</span>
-                        </div>
-                      </div>
-                    </div>  
-                  </div>
-              </div>
-              <div class="video">
-                  <div class="thumbnail">
-                      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSt1IgIUzbvxkidENOl2DQWSuwx4o3snyBbKg&usqp=CAU" alt="">
-                  </div>
-                  <div class="details">
-                      <div class="profile">
-                          <i class="material-icons" aria-hidden="true">account_circle</i>
-                      </div>
-                      <div class="video-details">
-                          <p>Introduction to Web Development - Workshop 1</p>
-                          <div class="posted-by">
-                          <span>FORMULA 1</span>
-                        <div class="views-date">
-                          <span>37k Views</span>
-                          <span>.</span>
-                          <span>1 month ago</span>
-                        </div>
-                      </div>
-                    </div>           
-                  </div>
-              </div>
-              <div class="video">
-                  <div class="thumbnail">
-                      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSt1IgIUzbvxkidENOl2DQWSuwx4o3snyBbKg&usqp=CAU" alt="">
-                  </div>
-                  <div class="details">
-                      <div class="profile">
-                          <i class="material-icons" aria-hidden="true">account_circle</i>
-                      </div>
-                      <div class="video-details">
-                          <p>Introduction to Web Development - Workshop 1</p>
-                          <div class="posted-by">
-                          <span>FORMULA 1</span>
-                        <div class="views-date">
-                          <span>37k Views</span>
-                          <span>.</span>
-                          <span>1 month ago</span>
-                        </div>
-                      </div>
-                    </div>  
-                  </div>
-              </div>
           </div>
       </div>
     </div>
+
+
     <script>
       // Give each video a simple, different thumbnail.
       const thumbnailPictures = [
@@ -684,6 +386,27 @@
         uploader.textContent = details[1];
         viewDetails[0].textContent = details[2];
         viewDetails[2].textContent = details[3];
+
+        card.setAttribute("role", "link");
+        card.setAttribute("tabindex", "0");
+        card.setAttribute("aria-label", "Watch " + details[0]);
+
+        function openVideo() {
+          const video = new URLSearchParams();
+          video.set("image", picture.src);
+          video.set("title", title.textContent);
+          video.set("channel", uploader.textContent);
+          video.set("views", viewDetails[0].textContent);
+          window.location.href = "watch.html?" + video.toString();
+        }
+
+        card.addEventListener("click", openVideo);
+        card.addEventListener("keydown", function (event) {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            openVideo();
+          }
+        });
       });
 
       // Simple search: find a video title as the user types.
@@ -707,6 +430,9 @@
           picture.style.display = "none";
         });
       });
+
     </script>
+
   </body>
+
 </html>
