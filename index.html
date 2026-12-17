@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="style.css">
       <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
     <script src="menu.js" defer></script>
+    <script src="features.js" defer></script>
 
     <title>YouTube</title>
   </head>
@@ -33,12 +34,14 @@
          <i class="material-icons">keyboard_voice</i>
        </button>
       </div>
+
       <div class="navigation-icons">
        <button type="button" class="header-action" aria-label="Create video"><i class="material-icons">video_call</i></button>
        <button type="button" class="header-action" aria-label="YouTube apps"><i class="material-icons">apps</i></button>
        <button type="button" class="header-action" aria-label="Notifications"><i class="material-icons">notifications</i></button>
        <button type="button" class="header-action" aria-label="Account"><i class="material-icons">account_circle</i></button>
       </div>
+
     </div>
     <div class="mainbody">
 
@@ -62,6 +65,7 @@
                   Subscriptions
               </a>
           </div>
+
           <div class="category-section">
               <a class="category" href="library.html">
                   <i class="material-icons">video_library</i>
@@ -79,10 +83,11 @@
                   <i class="material-icons">video_label</i>
                   Your videos
               </span>
-              <span class="category">
+              <a class="category" href="watch.html">
                   <i class="material-icons">watch_later</i>
                   Watch later
-              </span>
+              </a>
+              
               <span class="category">
                   <i class="material-icons">expand_more</i>
                   Show more
@@ -151,6 +156,13 @@
       
       <!-- Video cards -->
       <div class="videos">
+          <div class="topic-bar" role="group" aria-label="Filter videos by topic">
+              <button type="button" class="topic-chip active" data-filter="all" aria-pressed="true">All</button>
+              <button type="button" class="topic-chip" data-filter="coding" aria-pressed="false">Coding</button>
+              <button type="button" class="topic-chip" data-filter="productivity" aria-pressed="false">Productivity</button>
+              <button type="button" class="topic-chip" data-filter="creativity" aria-pressed="false">Creativity</button>
+          </div>
+          <p class="empty-state" role="status" hidden>No videos found. Try another search or topic.</p>
           <div class="video-grid">
               <div class="video">
                   <div class="thumbnail">
@@ -365,15 +377,19 @@
 
       // Simple video titles and the people who uploaded them.
       const videoDetails = [
-        ["Easy Tips for Working on a Laptop", "Tshepho Mogashoa", "12K Views", "2 days ago"],
-        ["Learn Coding with a Simple Setup", "Slyza Josey", "28K Views", "1 week ago"],
-        ["A Better Way to Work in the Office", "Amogelang Pekane", "35K Views", "3 days ago"],
-        ["Teamwork Made Easy", "Tshepho Mogashoa", "19K Views", "5 days ago"],
-        ["How to Present Your Ideas", "Slyza Josey", "42K Views", "2 weeks ago"],
-        ["Planning a Successful Project", "Amogelang Pekane", "23K Views", "1 month ago"]
+        ["Easy Tips for Working on a Laptop", "Tshepho Mogashoa", "12K Views", "2 days ago", "productivity"],
+        ["Learn Coding with a Simple Setup", "Slyza Josey", "28K Views", "1 week ago", "coding"],
+        ["A Better Way to Work in the Office", "Amogelang Pekane", "35K Views", "3 days ago", "productivity"],
+        ["Teamwork Made Easy", "Tshepho Mogashoa", "19K Views", "5 days ago", "productivity"],
+        ["How to Present Your Ideas", "Slyza Josey", "42K Views", "2 weeks ago", "creativity"],
+        ["Planning a Successful Project", "Amogelang Pekane", "23K Views", "1 month ago", "productivity"],
+        ["Build Your First Website", "Tshepho Mogashoa", "16K Views", "4 days ago", "coding"],
+        ["Simple Habits for a Better Workday", "Slyza Josey", "31K Views", "6 days ago", "productivity"],
+        ["Design Slides That Stand Out", "Amogelang Pekane", "18K Views", "2 weeks ago", "creativity"]
       ];
 
       document.querySelectorAll(".video").forEach(function (card, index) {
+        
         const picture = card.querySelector(".thumbnail img");
         const title = card.querySelector(".video-details p");
         const uploader = card.querySelector(".posted-by > span");
@@ -386,10 +402,9 @@
         uploader.textContent = details[1];
         viewDetails[0].textContent = details[2];
         viewDetails[2].textContent = details[3];
+        card.dataset.category = details[4];
 
-        card.setAttribute("role", "link");
-        card.setAttribute("tabindex", "0");
-        card.setAttribute("aria-label", "Watch " + details[0]);
+        card.setAttribute("role", "group");
 
         function openVideo() {
           const video = new URLSearchParams();
@@ -397,30 +412,55 @@
           video.set("title", title.textContent);
           video.set("channel", uploader.textContent);
           video.set("views", viewDetails[0].textContent);
-          window.location.href = "watch.html?" + video.toString();
+          return "watch.html?" + video.toString();
         }
 
-        card.addEventListener("click", openVideo);
-        card.addEventListener("keydown", function (event) {
-          if (event.key === "Enter" || event.key === " ") {
-            event.preventDefault();
-            openVideo();
+        const titleLink = document.createElement("a");
+        titleLink.href = openVideo();
+        titleLink.textContent = title.textContent;
+        title.replaceChildren(titleLink);
+
+        card.addEventListener("click", function (event) {
+          if (!event.target.closest("button, a")) {
+            window.location.href = openVideo();
           }
         });
       });
 
-      // Simple search: find a video title as the user types.
       const searchForm = document.querySelector(".search");
       const searchInput = searchForm.querySelector("input");
       const videoCards = document.querySelectorAll(".video");
+      const topicButtons = document.querySelectorAll(".topic-chip");
+      const emptyState = document.querySelector(".empty-state");
+      let activeTopic = "all";
+
+      function filterVideos() {
+        const text = searchInput.value.toLowerCase().trim();
+        let visibleCount = 0;
+        videoCards.forEach(function (card) {
+          const searchableText = card.querySelector(".video-details").textContent.toLowerCase();
+          const matchesText = text === "" || searchableText.includes(text);
+          const matchesTopic = activeTopic === "all" || card.dataset.category === activeTopic;
+          card.hidden = !matchesText || !matchesTopic;
+          if (!card.hidden) visibleCount += 1;
+        });
+        emptyState.hidden = visibleCount > 0;
+      }
 
       searchForm.addEventListener("submit", function (event) {
         event.preventDefault();
-        const text = searchInput.value.toLowerCase().trim();
+        filterVideos();
+      });
 
-        videoCards.forEach(function (card) {
-          const title = card.querySelector(".video-details p").textContent.toLowerCase();
-          card.style.display = text === "" || title.includes(text) ? "block" : "none";
+      topicButtons.forEach(function (button) {
+        button.addEventListener("click", function () {
+          activeTopic = button.dataset.filter;
+          topicButtons.forEach(function (topicButton) {
+            const isActive = topicButton === button;
+            topicButton.classList.toggle("active", isActive);
+            topicButton.setAttribute("aria-pressed", String(isActive));
+          });
+          filterVideos();
         });
       });
 

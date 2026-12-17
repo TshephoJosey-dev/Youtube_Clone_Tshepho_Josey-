@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="style.css">
   <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
   <script src="menu.js" defer></script>
+  <script src="features.js" defer></script>
   <title>Library | YouTube</title>
 </head>
 
@@ -49,17 +50,56 @@
     </div>
 
   </div>
-  <main>
-    
-    <h1>Your library</h1>
-    <h2>History</h2>
-    <p>
-      <a href="watch.html">Recently watched video</a>
-    </p>
-    <h2>Watch later</h2>
-    <p>
-      <a href="watch.html">Saved video</a>
-    </p>
+  <main class="library-page">
+    <div class="library-heading">
+      <div>
+        <p class="library-eyebrow">YOUR VIDEOS</p>
+        <h1>Your library</h1>
+        <p class="library-intro">Pick up where you left off or revisit videos you saved.</p>
+      </div>
+      <nav class="library-tabs" aria-label="Library sections">
+        <a href="#history">History</a>
+        <a href="#watch-later">Watch later</a>
+      </nav>
+    </div>
+
+    <section class="library-section" id="history" aria-labelledby="history-heading">
+      <div class="library-section-heading">
+        <div>
+          <h2 id="history-heading">History</h2>
+          <p>Continue watching your recent video.</p>
+        </div>
+        <a class="library-text-link" href="watch.html">Open video</a>
+      </div>
+      <a class="history-card" href="watch.html">
+        <div class="history-thumbnail">
+          <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=960&amp;h=540&amp;fit=crop" alt="Laptop on a desk">
+          <span class="material-icons" aria-hidden="true">play_circle</span>
+        </div>
+        <div class="history-details">
+          <span class="history-label">RECENTLY WATCHED</span>
+          <h3>Easy Tips for Working on a Laptop</h3>
+          <p>Tshepho Mogashoa · 12K Views</p>
+          <span class="history-continue">Continue watching <span class="material-icons" aria-hidden="true">arrow_forward</span></span>
+        </div>
+      </a>
+    </section>
+
+    <section class="library-section watch-later-section" id="watch-later" aria-labelledby="watch-later-heading">
+      <div class="library-section-heading">
+        <div>
+          <h2 id="watch-later-heading">Watch later</h2>
+          <p>Videos you’ve saved to come back to.</p>
+        </div>
+      </div>
+      <div class="empty-library" id="empty-library">
+        <span class="material-icons" aria-hidden="true">bookmark_border</span>
+        <h3>Your Watch later list is empty</h3>
+        <p>Save videos while browsing and they’ll be waiting here.</p>
+        <a href="index.html">Browse videos</a>
+      </div>
+      <div class="saved-videos" id="saved-videos"></div>
+    </section>
   </main>
 
 </body>
